@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV Builder for IT Professionals</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.4 "Segoe UI",
+          system-ui,
+          Arial,
+          sans-serif;
+        background: #eef1f6;
+        color: #1d2433;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 16px;
+        background: #14213d;
+        color: #fff;
+      }
+      .bar b {
+        font-size: 16px;
+        margin-right: auto;
+      }
+      .bar select,
+      .bar input[type="color"] {
+        height: 34px;
+        border-radius: 6px;
+        border: 0;
+        padding: 0 8px;
+        font: inherit;
+      }
+      .bar input[type="color"] {
+        width: 42px;
+        padding: 2px;
+        cursor: pointer;
+      }
+      .bar button {
+        height: 34px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 6px;
+        font: 600 13px inherit;
+        font-family: inherit;
+        cursor: pointer;
+        background: #fff;
+        color: #14213d;
+      }
+      .bar button.pri {
+        background: #3b82f6;
+        color: #fff;
+      }
+      .bar button:hover {
+        filter: brightness(0.93);
+      }
+      .bar button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 1px;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 16px;
+        align-items: start;
+      }
+      .form {
+        background: #fff;
+        border-radius: 10px;
+        padding: 6px 16px 16px;
+        max-height: calc(100vh - 100px);
+        overflow: auto;
+      }
+      .form h3 {
+        margin: 18px 0 8px;
+        font-size: 15px;
+        color: #14213d;
+        border-bottom: 2px solid #dbe3f0;
+        padding-bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .form h3 button {
+        font-size: 12px;
+      }
+      .form label {
+        display: block;
+        font-size: 12px;
+        color: #556;
+        margin: 6px 0;
+      }
+      .form input,
+      .form textarea {
+        display: block;
+        width: 100%;
+        margin-top: 2px;
+        padding: 7px 8px;
+        border: 1px solid #c7d0e0;
+        border-radius: 6px;
+        font: 13px inherit;
+        font-family: inherit;
+        color: #1d2433;
+      }
+      .form textarea {
+        resize: vertical;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 10px;
+      }
+      .item {
+        border: 1px solid #dbe3f0;
+        border-radius: 8px;
+        padding: 4px 10px 8px;
+        margin: 8px 0;
+        background: #f8faff;
+      }
+      .item .del {
+        float: right;
+        margin-top: 6px;
+      }
+      .sm {
+        font: 12px inherit;
+        font-family: inherit;
+        padding: 3px 9px;
+        border: 1px solid #c7d0e0;
+        border-radius: 5px;
+        background: #fff;
+        cursor: pointer;
+      }
+      .hint {
+        font-size: 11px;
+        color: #778;
+        margin: 2px 0 0;
+      }
+      .pv {
+        overflow: auto;
+        padding-bottom: 30px;
+        max-height: calc(100vh - 100px);
+      }
+      #cv {
+        width: 210mm;
+        margin: 0 auto;
+      }
+      #cv .pg {
+        box-shadow: 0 2px 14px rgba(20, 33, 61, 0.18);
+        margin: 0 auto 18px;
+      }
+      #cv,
+      #cv * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      @media (max-width: 900px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+        .form {
+          max-height: none;
+        }
+      }
+      .tabs {
+        display: none;
+      }
+      @media screen and (max-width: 900px) {
+        body {
+          padding-bottom: 70px;
+        }
+        .app {
+          padding: 10px;
+        }
+        .form input,
+        .form textarea {
+          font-size: 16px;
+        }
+        .tabs {
+          display: flex;
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 6;
+          gap: 8px;
+          background: #14213d;
+          padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        }
+        .tabs button {
+          flex: 1;
+          height: 44px;
+          border: 0;
+          border-radius: 8px;
+          font: 600 14px inherit;
+          font-family: inherit;
+          background: #2b3a5e;
+          color: #fff;
+          cursor: pointer;
+        }
+        .tabs button.on {
+          background: #3b82f6;
+        }
+        body[data-view="edit"] .pv {
+          display: none;
+        }
+        body[data-view="preview"] .form {
+          display: none;
+        }
+      }
+      @media screen and (max-width: 600px) {
+        .bar {
+          padding: 8px 10px;
+          gap: 6px;
+        }
+        .bar b {
+          width: 100%;
+        }
+        .bar select {
+          flex: 1 1 150px;
+        }
+        .bar button {
+          flex: 1 1 auto;
+        }
+        .g2 {
+          grid-template-columns: 1fr;
+        }
+        .form {
+          padding: 4px 12px 14px;
+        }
+      }
+      @media screen and (max-width: 700px) {
+        #cv .cv {
+          width: 100%;
+          min-height: 0;
+          height: auto;
+          overflow: visible;
+          padding: 18px 16px;
+          font-size: 10pt;
+        }
+        #cv {
+          width: 100%;
+        }
+        #cv .cv.t8 {
+          padding: 0;
+        }
+        #cv .cv h1 {
+          font-size: 20pt;
+        }
+        #cv .cv .ct {
+          word-break: break-word;
+        }
+        #cv .cv .dt {
+          white-space: normal;
+        }
+        #cv .cv table.hd,
+        #cv .cv table.hd tbody {
+          display: block;
+        }
+        #cv .cv table.hd tr {
+          display: flex;
+          flex-direction: column-reverse;
+        }
+        #cv .cv table.hd td {
+          display: block;
+          width: auto;
+        }
+        #cv .cv .phc {
+          text-align: left;
+          padding-bottom: 10px;
+        }
+        #cv .cv table.sb,
+        #cv .cv table.sb tbody,
+        #cv .cv table.sb tr,
+        #cv .cv table.sb td.l,
+        #cv .cv table.sb td.r {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        #cv .cv table.sb td.l,
+        #cv .cv table.sb td.r {
+          padding: 20px 16px;
+        }
+      }
+      @media print {
+        .bar,
+        .form,
+        .tabs {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        .app {
+          display: block;
+          padding: 0;
+        }
+        .pv {
+          overflow: visible;
+          padding: 0;
+        }
+        #cv {
+          zoom: 1 !important;
+          width: 210mm;
+          margin: 0;
+        }
+        #cv .pg {
+          box-shadow: none;
+          margin: 0;
+          break-after: page;
+          page-break-after: always;
+        }
+        #cv .pg:last-child {
+          break-after: auto;
+          page-break-after: auto;
+        }
+        @page {
+          size: A4;
+          margin: 0;
+        }
+      }
+    </style>
+    <style id="cvcss"></style>
+  </head>
+  <body data-view="edit">
+    <div class="bar">
+      <b>CV Builder</b>
+      <select id="tpl" aria-label="Template">
+        <option value="t1">Classic Blue</option>
+        <option value="t2">Modern Band</option>
+        <option value="t3">Minimal</option>
+        <option value="t8">Sidebar Grey</option>
+        <option value="t4">Executive Serif</option>
+        <option value="t5">Modern Navy</option>
+        <option value="t6">Modern Edge</option>
+        <option value="t7">Modern Soft</option>
+      </select>
+      <input
+        type="color"
+        id="accent"
+        value="#2457c5"
+        aria-label="Accent color"
+        title="Accent color"
+      />
+      <button
+        id="imp"
+        title="Load a file you saved from this builder (.json or Word)"
+      >
+        Import data
+      </button>
+      <button
+        id="sav"
+        title="Save your data to a small file so you can edit later"
+      >
+        Save data
+      </button>
+      <input type="file" id="impf" accept=".json,.doc,.html,.htm" hidden />
+      <button id="clr">Clear all</button>
+      <button id="doc">Download Word (.doc)</button>
+      <button id="pdf" class="pri">Download PDF</button>
+    </div>
+    <main class="app">
+      <section class="form" id="form" aria-label="CV details"></section>
+      <section class="pv"><div id="cv"></div></section>
+    </main>
+
+    <nav class="tabs" aria-label="Switch view">
+      <button data-v="edit" class="on">Edit</button
+      ><button data-v="preview">Preview</button>
+    </nav>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+      const S = {
+        p: {
+          name: "Alex Morgan",
+          title: "Full-Stack Software Engineer",
+          email: "alex.morgan@example.com",
+          phone: "+1 (555) 013-2244",
+          loc: "Austin, TX",
+          website: "alexmorgan.dev",
+          linkedin: "linkedin.com/in/alexmorgan",
+          market: "upwork.com/freelancers/alexmorgan",
+          links: "github.com/alexmorgan",
+          photo: "",
+          qr: true,
+          qrUrl: "",
+        },
+        summary:
+          "Software engineer with 6+ years of experience building and scaling web platforms in TypeScript, Node.js and cloud environments. Delivered APIs serving millions of requests a day, led migrations to microservices and mentored junior developers. Focused on clean architecture, testing and measurable performance gains.",
+        exp: [
+          {
+            role: "Senior Software Engineer",
+            company: "Northwind Tech",
+            start: "Mar 2022",
+            end: "Present",
+            b: "Redesigned the order-processing API, cutting average response time by 42%\nLed migration of a monolith to 12 microservices on AWS (ECS, RDS, SQS)\nIntroduced CI/CD with GitHub Actions, reducing release time from 2 days to 30 minutes\nMentored 4 junior developers through code reviews and pairing",
+          },
+          {
+            role: "Software Developer",
+            company: "BrightLabs",
+            start: "Jun 2019",
+            end: "Feb 2022",
+            b: "Built React and Node.js features used by 200k monthly active users\nImproved test coverage from 35% to 85% with Jest and Cypress\nOptimised PostgreSQL queries, lowering database load by 30%",
+          },
+        ],
+        edu: [
+          {
+            degree: "B.Sc. in Computer Science",
+            school: "University of Texas at Austin",
+            dates: "2015 – 2019",
+            notes: "Graduated with honors",
+          },
+        ],
+        mkt: [
+          {
+            platform: "Upwork",
+            role: "Top Rated Full-Stack Developer",
+            period: "2020 – Present",
+            stats: "60+ jobs completed, 100% Job Success, 4.9/5 rating",
+            link: "upwork.com/freelancers/alexmorgan",
+            b: "Delivered custom web apps, API integrations and Webflow sites for clients in 12 countries\nMaintained repeat-client rate above 60% through clear communication and on-time delivery",
+          },
+        ],
+        pd: {
+          father: "",
+          mother: "",
+          dob: "",
+          gender: "",
+          marital: "",
+          nationality: "",
+          religion: "",
+          location: "",
+          blood: "",
+        },
+        train: [
+          {
+            name: "Advanced Kubernetes Administration",
+            org: "Linux Foundation",
+            date: "2023",
+            notes:
+              "40-hour hands-on course covering cluster operations and security",
+          },
+        ],
+        skills:
+          "Languages: JavaScript, TypeScript, Python, SQL, Go\nFrameworks: React, Next.js, Node.js, Express, Django\nCloud & DevOps: AWS, Docker, Kubernetes, Terraform, GitHub Actions\nDatabases: PostgreSQL, MongoDB, Redis\nPractices: Agile, TDD, REST, GraphQL, System design",
+        extra:
+          "Languages: English (native), Spanish (professional)\nCertifications: AWS Certified Solutions Architect – Associate",
+      };
+      const BLANK = {
+        exp: { role: "", company: "", start: "", end: "", b: "" },
+        edu: { degree: "", school: "", dates: "", notes: "" },
+        train: { name: "", org: "", date: "", notes: "" },
+        mkt: { platform: "", role: "", period: "", stats: "", link: "", b: "" },
+      };
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s == null ? "" : s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const lines = (s) =>
+        String(s || "")
+          .split("\n")
+          .map((x) => x.trim())
+          .filter(Boolean);
+      const get = (k) => k.split(".").reduce((o, x) => o && o[x], S);
+      const set = (k, v) => {
+        const a = k.split(".");
+        const l = a.pop();
+        a.reduce((o, x) => o[x], S)[l] = v;
+      };
+
+      /* ---------- form ---------- */
+      const fld = (k, l, area, ph) =>
+        `<label>${l}${area ? `<textarea data-k="${k}" rows="${area}" placeholder="${ph || ""}">${esc(get(k))}</textarea>` : `<input data-k="${k}" value="${esc(get(k))}" placeholder="${ph || ""}">`}</label>`;
+      function list(name, title, fn) {
+        return (
+          `<h3>${title}<button class="sm" data-add="${name}">+ Add</button></h3>` +
+          S[name]
+            .map(
+              (_, i) =>
+                `<div class="item"><button class="sm del" data-del="${name}.${i}">Remove</button>${fn(name + "." + i)}</div>`,
+            )
+            .join("")
+        );
+      }
+      function renderForm() {
+        $("#form").innerHTML = `<h3>Basic information</h3>
+ <div class="g2">${fld("p.name", "Full name")}${fld("p.title", "Job title")}${fld("p.email", "Email")}${fld("p.phone", "Phone")}</div>
+ ${fld("p.loc", "Location")}
+ ${fld("p.website", "Website", "", "yourwebsite.com")}
+ ${fld("p.linkedin", "LinkedIn", "", "linkedin.com/in/you")}
+ ${fld("p.market", "Marketplace profile (Upwork, Fiverr, etc.)", "", "upwork.com/freelancers/you")}
+ ${fld("p.links", "Other links (one per line)", 2, "github.com/you")}
+ <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="p.qr" ${S.p.qr ? "checked" : ""} style="display:inline;width:auto;margin:0"> Show QR code in header</label>
+ ${fld("p.qrUrl", "QR code link (leave empty to use your website)", "", "https://yourwebsite.com")}
+ <label>Photo (optional, many ATS ignore photos)<input type="file" id="photo" accept="image/*"></label>
+ ${S.p.photo ? '<button class="sm" data-del="photo">Remove photo</button>' : ""}
+ <h3>Summary</h3>${fld("summary", "Short professional summary", 5)}
+ ${list("exp", "Experience", (k) => `<div class="g2">${fld(k + ".role", "Job title")}${fld(k + ".company", "Company")}${fld(k + ".start", "Start")}${fld(k + ".end", "End")}</div>${fld(k + ".b", "Achievements (one per line)", 5)}`)}
+ ${list("mkt", "Marketplace experience", (k) => `<div class="g2">${fld(k + ".platform", "Platform (Upwork, Fiverr...)")}${fld(k + ".role", "Your title on the platform")}${fld(k + ".period", "Period")}${fld(k + ".link", "Profile link")}</div>${fld(k + ".stats", "Highlights (jobs, rating, success score)")}${fld(k + ".b", "Work delivered (one per line)", 4)}`)}
+ ${list("edu", "Education", (k) => `<div class="g2">${fld(k + ".degree", "Degree")}${fld(k + ".school", "School")}</div>${fld(k + ".dates", "Dates")}${fld(k + ".notes", "Notes")}`)}
+ ${list("train", "Professional training", (k) => `<div class="g2">${fld(k + ".name", "Course / certification")}${fld(k + ".org", "Provider")}</div>${fld(k + ".date", "Date")}${fld(k + ".notes", "Details")}`)}
+ <h3>Technical skills</h3>${fld("skills", "One group per line", 6, "Languages: JavaScript, Python")}
+ <p class="hint">Use “Category: item, item” so each group is easy for ATS to read.</p>
+ <h3>Additional information</h3>${fld("extra", "Languages, certificates, awards (one per line)", 4)}
+ <h3>Personal details</h3>
+ <p class="hint">Shown at the bottom of the CV. Fill in only what you want to share.</p>
+ <div class="g2">${fld("pd.father", "Father's name")}${fld("pd.mother", "Mother's name")}${fld("pd.dob", "Date of birth")}${fld("pd.gender", "Gender")}${fld("pd.marital", "Marital status")}${fld("pd.nationality", "Nationality")}${fld("pd.religion", "Religion")}${fld("pd.location", "Current location")}</div>
+ ${fld("pd.blood", "Blood group")}`;
+      }
+
+      /* ---------- CV markup ---------- */
+      const ul = (s) =>
+        lines(s).length
+          ? "<ul>" +
+            lines(s)
+              .map((l) => `<li>${esc(l.replace(/^[-•*]\s*/, ""))}</li>`)
+              .join("") +
+            "</ul>"
+          : "";
+      const row = (l, r) =>
+        l || r
+          ? `<table><tr><td>${l || ""}</td><td class="dt">${esc(r || "")}</td></tr></table>`
+          : "";
+      const kv = (s) =>
+        lines(s).map((l) => {
+          const i = l.indexOf(":");
+          return i > 0 && i < 40
+            ? `<p><b>${esc(l.slice(0, i))}:</b> ${esc(l.slice(i + 1).trim())}</p>`
+            : `<p>${esc(l)}</p>`;
+        });
+      const lk = (u) => {
+        u = (u || "").trim();
+        if (!u) return "";
+        const h = /^(https?:|mailto:)/.test(u) ? u : "https://" + u;
+        return `<a href="${esc(h)}">${esc(u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>`;
+      };
+      const qrCache = {};
+      function qr() {
+        const p = S.p;
+        if (!p.qr) return "";
+        const u = (p.qrUrl || p.website || "").trim();
+        if (!u) return "";
+        const h = /^https?:/.test(u) ? u : "https://" + u;
+        if (!(h in qrCache)) {
+          try {
+            const d = document.createElement("div");
+            new QRCode(d, {
+              text: h,
+              width: 200,
+              height: 200,
+              correctLevel: QRCode.CorrectLevel.M,
+            });
+            const c = d.querySelector("canvas");
+            qrCache[h] = c
+              ? c.toDataURL("image/png")
+              : (d.querySelector("img") || {}).src || "";
+          } catch (e) {
+            qrCache[h] = "";
+          }
+        }
+        return qrCache[h]
+          ? `<div class="qf"><img class="qr" width="70" height="70" src="${qrCache[h]}" alt="QR code"><div class="qc">Scan to visit</div></div>`
+          : "";
+      }
+      const nm = (a, b) =>
+        [a && `<b>${esc(a)}</b>`, b && esc(b)].filter(Boolean).join(", ");
+      const dr = (a, b) => [a, b].filter(Boolean).join(" – ");
+      const PD = [
+        ["father", "Father's Name"],
+        ["mother", "Mother's Name"],
+        ["dob", "Date of Birth"],
+        ["gender", "Gender"],
+        ["marital", "Marital Status"],
+        ["nationality", "Nationality"],
+        ["religion", "Religion"],
+        ["location", "Current Location"],
+        ["blood", "Blood Group"],
+      ];
+      function parts() {
+        const d = S,
+          p = d.p;
+        return {
+          exp: d.exp.map(
+            (e) => row(nm(e.role, e.company), dr(e.start, e.end)) + ul(e.b),
+          ),
+          mkt: d.mkt.map(
+            (m) =>
+              row(nm(m.role, m.platform), m.period) +
+              ([m.stats && esc(m.stats), lk(m.link)].filter(Boolean).length
+                ? `<p class="sub">${[m.stats && esc(m.stats), lk(m.link)].filter(Boolean).join(" | ")}</p>`
+                : "") +
+              ul(m.b),
+          ),
+          edu: d.edu.map(
+            (e) =>
+              row(e.degree && `<b>${esc(e.degree)}</b>`, e.dates) +
+              (e.school ? `<p>${esc(e.school)}</p>` : "") +
+              (e.notes ? `<p class="sub">${esc(e.notes)}</p>` : ""),
+          ),
+          train: d.train.map(
+            (x) =>
+              row(nm(x.name, x.org), x.date) +
+              (x.notes ? `<p class="sub">${esc(x.notes)}</p>` : ""),
+          ),
+          contacts: [
+            esc(p.loc),
+            esc(p.phone),
+            esc(p.email),
+            lk(p.website),
+            lk(p.linkedin),
+            lk(p.market),
+            ...lines((p.links || "").replace(/,/g, "\n")).map(lk),
+          ].filter(Boolean),
+          pd: PD.filter(([k]) => String(d.pd[k] || "").trim()).map(
+            ([k, l]) => `<p><b>${l}:</b> ${esc(String(d.pd[k]).trim())}</p>`,
+          ),
+          sum: d.summary ? [`<p>${esc(d.summary)}</p>`] : [],
+          skills: kv(d.skills),
+          extra: kv(d.extra),
+        };
+      }
+      /* A "unit" is a heading plus its entries. Pages never split a unit unless it is taller than a page. */
+      function model(t) {
+        const p = S.p,
+          x = parts(),
+          q = qr();
+        const U = (h, it) => {
+          it = it.filter(Boolean);
+          return it.length ? [{ head: `<h2>${h}</h2>`, items: it }] : [];
+        };
+        const I = (h) => (h ? [{ head: "", items: [h] }] : []);
+        if (t === "t8") {
+          const photo = p.photo
+            ? `<p style="text-align:center"><img class="ph" width="110" height="110" src="${p.photo}" alt=""></p>`
+            : "";
+          const who =
+            (p.name ? `<h1>${esc(p.name)}</h1>` : "") +
+            (p.title ? `<div class="ttl">${esc(p.title)}</div>` : "");
+          return [
+            [
+              ...I(photo),
+              ...U(
+                "Contact",
+                x.contacts.map((c) => `<p>${c}</p>`),
+              ),
+              ...U("Education", x.edu),
+              ...U("Skills", x.skills),
+              ...U("Additional Information", x.extra),
+              ...U("Personal Details", x.pd),
+              ...I(q),
+            ],
+            [
+              ...I(who),
+              ...U("Professional Summary", x.sum),
+              ...U("Work Experience", x.exp),
+              ...U("Freelance Marketplace Experience", x.mkt),
+              ...U("Professional Training", x.train),
+            ],
+          ];
+        }
+        const photo = p.photo
+          ? `<img class="ph" width="90" height="90" src="${p.photo}" alt="">`
+          : "";
+        const left =
+          (p.name ? `<h1>${esc(p.name)}</h1>` : "") +
+          (p.title ? `<div class="ttl">${esc(p.title)}</div>` : "") +
+          (x.contacts.length
+            ? `<div class="ct">${x.contacts.join(" &nbsp;|&nbsp; ")}</div>`
+            : "");
+        const head =
+          left || photo
+            ? `<table class="hd"><tr><td>${left}</td>${photo ? `<td class="phc">${photo}</td>` : ""}</tr></table>`
+            : "";
+        return [
+          [
+            ...I(head),
+            ...U("Summary", x.sum),
+            ...U("Professional Experience", x.exp),
+            ...U("Freelance Marketplace Experience", x.mkt),
+            ...U("Education", x.edu),
+            ...U("Professional Training", x.train),
+            ...U("Technical Skills", x.skills),
+            ...U("Additional Information", x.extra),
+            ...U("Personal Details", x.pd),
+            ...I(q),
+          ],
+        ];
+      }
+      const wrap = (hd, it) => `<div class="sec">${hd}${it.join("")}</div>`;
+      function flow(units, host, limit) {
+        const pages = [];
+        let cur = "";
+        const fits = (h) => {
+          host.innerHTML = h;
+          return host.offsetHeight <= limit;
+        };
+        for (const u of units) {
+          const whole = wrap(u.head, u.items);
+          if (fits(cur + whole)) {
+            cur += whole;
+            continue;
+          }
+          if (cur && fits(whole)) {
+            pages.push(cur);
+            cur = whole;
+            continue;
+          }
+          let part = [];
+          for (const it of u.items) {
+            if (fits(cur + wrap(u.head, [...part, it]))) {
+              part.push(it);
+              continue;
+            }
+            if (part.length) cur += wrap(u.head, part);
+            if (cur) pages.push(cur);
+            cur = "";
+            part = [it];
+          }
+          if (part.length) cur += wrap(u.head, part);
+        }
+        if (cur || !pages.length) pages.push(cur);
+        return pages;
+      }
+      const PAGE = (t, two, c) =>
+        two
+          ? `<div class="cv ${t} pg"><table class="sb"><tr><td class="l"><div class="pc">${c[0]}</div></td><td class="r"><div class="pc">${c[1]}</div></td></tr></table></div>`
+          : `<div class="cv ${t} pg"><div class="pc">${c[0]}</div></div>`;
+      function pagesHTML(t) {
+        const m = model(t),
+          two = m.length > 1;
+        const st = document.createElement("div");
+        st.style.cssText =
+          "position:absolute;left:-10000px;top:0;visibility:hidden";
+        st.innerHTML = PAGE(t, two, ["", ""]);
+        document.body.appendChild(st);
+        const lim = ((296 - 28) * 96) / 25.4 - 1;
+        const cols = [...st.querySelectorAll(".pc")].map((h, i) =>
+          flow(m[i], h, lim),
+        );
+        st.remove();
+        let out = "";
+        for (let i = 0; i < Math.max(...cols.map((c) => c.length)); i++)
+          out += PAGE(
+            t,
+            two,
+            cols.map((c) => c[i] || ""),
+          );
+        return out;
+      }
+      function flowHTML(t) {
+        const m = model(t),
+          f = (c) => c.map((u) => wrap(u.head, u.items)).join("");
+        return t === "t8"
+          ? `<table class="sb"><tr><td class="l">${f(m[0])}</td><td class="r">${f(m[1])}</td></tr></table>`
+          : f(m[0]);
+      }
+
+      /* ---------- template CSS ---------- */
+      function css(t, a) {
+        const base = `.cv{font:10.5pt/1.45 Arial,Helvetica,sans-serif;color:#222;background:#fff;padding:14mm;width:210mm;height:296mm;overflow:hidden}
+.cv h1{margin:0;font-size:24pt;line-height:1.15}.cv h2{font-size:11pt;margin:14px 0 6px;padding-bottom:3px}
+.cv table{width:100%;border-collapse:collapse}.cv td{padding:0;vertical-align:top}.cv .dt{text-align:right;white-space:nowrap;font-weight:bold;padding-left:10px}
+.cv ul{margin:3px 0 8px 18px;padding:0}.cv li{margin:1px 0}.cv p{margin:2px 0}.cv .sub{color:#555}.cv .ttl{font-size:14pt;margin:3px 0}.cv .ct{font-size:9.5pt;color:#444}
+.cv .phc{width:100px;text-align:right}.cv img.ph{width:90px;height:90px;object-fit:cover}
+.cv img.qr{width:70px;height:70px;background:#fff;padding:3px;display:inline-block}.cv .qf{text-align:right;margin-top:14px}.cv .qc{font-size:7pt;color:#666;text-align:right}.cv a{color:inherit;text-decoration:none}.cv .pc{display:flow-root}.cv .pc>.sec:first-child>h2:first-child{margin-top:0}`;
+        const T = {
+          t1: `.cv h1{color:${a};text-transform:uppercase}.cv .ttl{font-weight:bold;color:#111;text-transform:uppercase}.cv h2{color:${a};text-transform:uppercase;border-bottom:1.5px solid ${a}}`,
+          t2: `.cv .hd{background:${a};color:#fff}.cv .hd td{padding:14px 16px}.cv .hd .ct{color:#fff}.cv .phc img.ph{border:2px solid #fff}.cv h2{color:${a};border-left:5px solid ${a};padding:1px 0 1px 8px;background:#f2f5fb}`,
+          t3: `.cv{font-family:Calibri,Arial,sans-serif}.cv h1{font-weight:normal;font-size:28pt;color:#111}.cv .ttl{color:#555}.cv h2{font-size:10pt;letter-spacing:2px;text-transform:uppercase;color:#111;border-bottom:1px solid #bbb}.cv .dt{font-weight:normal;color:#555}`,
+          t4: `.cv{font-family:Georgia,"Times New Roman",serif}.cv .hd td{text-align:center}.cv .hd .phc{width:100px}.cv h1{color:${a}}.cv h2{text-align:center;color:${a};border-top:1px solid ${a};border-bottom:1px solid ${a};padding:3px 0;font-variant:small-caps;letter-spacing:1px}`,
+          t5: `.cv{font-family:"Segoe UI",Calibri,Arial,sans-serif}.cv .hd{background:#0f172a;color:#fff;border-bottom:4px solid ${a}}.cv .hd td{padding:16px 18px}.cv .hd .ttl{color:#e2e8f0;font-size:13pt}.cv .hd .ct{color:#cbd5e1}.cv h2{color:#0f172a;border-bottom:2px solid ${a};letter-spacing:.5px}`,
+          t6: `.cv{font-family:"Segoe UI",Calibri,Arial,sans-serif}.cv h1{color:#0f172a}.cv .ttl{color:${a};font-weight:bold}.cv h2{color:#0f172a;border-top:3px solid ${a};padding-top:4px;margin-top:16px}.cv .dt{color:${a}}`,
+          t7: `.cv{font-family:Calibri,"Segoe UI",Arial,sans-serif}.cv .hd{background:#f1f5fb;border-left:8px solid ${a}}.cv .hd td{padding:14px 16px}.cv h1{color:#0f172a}.cv .ttl{color:${a};font-weight:bold}.cv h2{color:${a};font-size:12pt;border-bottom:1px dotted ${a}}.cv .dt{font-weight:normal;color:#555}`,
+          t8: `.cv{padding:0}.cv table.sb{table-layout:fixed;height:296mm}.cv table.sb td.l{width:33%;background:#ececec;padding:14mm 7mm;font-size:9.5pt}.cv table.sb td.r{padding:14mm 11mm}.cv .sb h1{font-size:21pt;letter-spacing:3px;text-transform:uppercase;color:#222}.cv .sb .ttl{font-size:11.5pt;color:#555;margin-bottom:22px}.cv .sb h2{font-size:9.5pt;letter-spacing:2px;text-transform:uppercase;color:#222;border-top:1px solid ${a};border-bottom:1px solid ${a};padding:4px 0;margin:18px 0 8px}.cv .sb td.l h2:first-child{margin-top:0}.cv .sb td.l table td{display:block}.cv .sb td.l .dt{text-align:left;white-space:normal;padding:0;font-weight:normal}.cv .sb img.ph{width:110px;height:110px;border-radius:50%}.cv .sb .qf,.cv .sb .qc{text-align:left}`,
+        };
+        return base + T[t];
+      }
+
+      /* ---------- preview ---------- */
+      function fit() {
+        const w = $(".pv").clientWidth - 4;
+        if (w <= 0) return;
+        $("#cv").style.zoom = matchMedia("(max-width:700px)").matches
+          ? 1
+          : Math.min(1, w / 794);
+      }
+      function draw() {
+        $("#cvcss").textContent = css($("#tpl").value, $("#accent").value);
+        $("#cv").innerHTML = pagesHTML($("#tpl").value);
+        fit();
+        save();
+      }
+      /* ---------- save, restore, import ---------- */
+      const BPD = {
+        father: "",
+        mother: "",
+        dob: "",
+        gender: "",
+        marital: "",
+        nationality: "",
+        religion: "",
+        location: "",
+        blood: "",
+      };
+      const KEY = "cvbuilder.v1",
+        BP = {
+          name: "",
+          title: "",
+          email: "",
+          phone: "",
+          loc: "",
+          website: "",
+          linkedin: "",
+          market: "",
+          links: "",
+          photo: "",
+          qr: true,
+          qrUrl: "",
+        };
+      const snap = () => ({
+        S,
+        tpl: $("#tpl").value,
+        accent: $("#accent").value,
+      });
+      const save = () => {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(snap()));
+        } catch (e) {}
+      };
+      function applyData(o) {
+        const d = o && (o.S || o);
+        if (!d || typeof d !== "object" || !d.p) throw new Error("bad");
+        S.p = { ...BP, ...d.p };
+        S.pd = { ...BPD, ...(d.pd || {}) };
+        for (const k of ["summary", "skills", "extra"])
+          S[k] = typeof d[k] === "string" ? d[k] : "";
+        for (const k of ["exp", "edu", "train", "mkt"])
+          S[k] = Array.isArray(d[k])
+            ? d[k].map((e) => ({ ...BLANK[k], ...e }))
+            : [];
+        if (o.tpl && [...$("#tpl").options].some((x) => x.value === o.tpl))
+          $("#tpl").value = o.tpl;
+        if (/^#[0-9a-f]{6}$/i.test(o.accent || ""))
+          $("#accent").value = o.accent;
+      }
+      try {
+        const r = localStorage.getItem(KEY);
+        if (r) applyData(JSON.parse(r));
+      } catch (e) {}
+      const packData = () =>
+        btoa(unescape(encodeURIComponent(JSON.stringify(snap()))));
+      function importText(txt) {
+        let o = null;
+        try {
+          o = JSON.parse(txt);
+        } catch (e) {
+          const m = /CVDATA:([A-Za-z0-9+\/=]+)/.exec(txt);
+          if (m)
+            try {
+              o = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+            } catch (e2) {}
+        }
+        try {
+          applyData(o);
+          renderForm();
+          draw();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      $("#imp").onclick = () => $("#impf").click();
+      $("#impf").onchange = (e) => {
+        const f = e.target.files[0];
+        e.target.value = "";
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          if (!importText(String(r.result)))
+            alert(
+              "This file has no CV Builder data. Only files saved from this builder can be loaded: the .json from Save data, or the Word file you downloaded. PDFs and CVs made elsewhere can't be read automatically.",
+            );
+        };
+        r.readAsText(f);
+      };
+      $("#sav").onclick = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(snap())], { type: "application/json" }),
+        );
+        a.download =
+          (S.p.name || "cv").trim().replace(/[^\w]+/g, "_") + "_cv-data.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      renderForm();
+      draw();
+      addEventListener("resize", fit);
+      $("#tpl").onchange = $("#accent").oninput = draw;
+
+      $("#form").addEventListener("input", (e) => {
+        const k = e.target.dataset.k;
+        if (k) {
+          set(
+            k,
+            e.target.type === "checkbox" ? e.target.checked : e.target.value,
+          );
+          draw();
+        }
+      });
+      $("#form").addEventListener("click", (e) => {
+        const a = e.target.dataset.add,
+          d = e.target.dataset.del;
+        if (a) {
+          S[a].push({ ...BLANK[a] });
+          renderForm();
+          draw();
+        } else if (d === "photo") {
+          S.p.photo = "";
+          renderForm();
+          draw();
+        } else if (d) {
+          const [n, i] = d.split(".");
+          S[n].splice(+i, 1);
+          renderForm();
+          draw();
+        }
+      });
+      $("#form").addEventListener("change", (e) => {
+        if (e.target.id !== "photo" || !e.target.files[0]) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement("canvas"),
+              s = Math.min(im.width, im.height);
+            c.width = c.height = 240;
+            c.getContext("2d").drawImage(
+              im,
+              (im.width - s) / 2,
+              (im.height - s) / 2,
+              s,
+              s,
+              0,
+              0,
+              240,
+              240,
+            );
+            S.p.photo = c.toDataURL("image/jpeg", 0.85);
+            renderForm();
+            draw();
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(e.target.files[0]);
+      });
+
+      $("#clr").onclick = () => {
+        if (!confirm("Clear all fields?")) return;
+        S.p = {
+          name: "",
+          title: "",
+          email: "",
+          phone: "",
+          loc: "",
+          website: "",
+          linkedin: "",
+          market: "",
+          links: "",
+          photo: "",
+          qr: true,
+          qrUrl: "",
+        };
+        Object.assign(S, {
+          pd: { ...BPD },
+          summary: "",
+          exp: [],
+          mkt: [],
+          edu: [],
+          train: [],
+          skills: "",
+          extra: "",
+        });
+        renderForm();
+        draw();
+      };
+      $(".tabs").addEventListener("click", (e) => {
+        const v = e.target.dataset.v;
+        if (!v) return;
+        document.body.dataset.view = v;
+        document
+          .querySelectorAll(".tabs button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+        scrollTo(0, 0);
+        fit();
+      });
+      addEventListener("orientationchange", () => setTimeout(fit, 200));
+      /* ---------- downloads ---------- */
+      const fname = () =>
+        (S.p.name || "cv").trim().replace(/[^\w]+/g, "_") + "_CV";
+      $("#pdf").onclick = () => {
+        const t = document.title;
+        document.title = fname();
+        print();
+        setTimeout(() => (document.title = t), 500);
+      };
+      $("#doc").onclick = () => {
+        const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(S.p.name)}</title><style>@page{size:21cm 29.7cm;margin:1.5cm}${css($("#tpl").value, $("#accent").value)}.cv{padding:0;width:auto;height:auto;overflow:visible}.cv table.sb{height:auto}.cv .sec{page-break-inside:avoid}</style></head><body><!--CVDATA:${packData()}--><div class="cv">${flowHTML($("#tpl").value)}</div></body></html>`;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(["\ufeff" + html], { type: "application/msword" }),
+        );
+        a.download = fname() + ".doc";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+    </script>
+  </body>
+</html>
